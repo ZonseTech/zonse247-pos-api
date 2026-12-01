@@ -10,6 +10,7 @@ import {
     isNewerRecord,
     normalizeRecordForCreateMany,
 } from './base.handler';
+import { resolvePaymentMethodIds } from './payment-method.resolver';
 
 type SyncRecord = Record<string, unknown> & { id: string; saleId?: string; terminalId?: string };
 
@@ -154,7 +155,8 @@ export async function receiveSales(
             }
         }
 
-        const toInsert: SyncRecord[] = (await resolveSaleNumberClashes(newRecords, terminalId)).map((sale) => ({
+        const renumbered = await resolveSaleNumberClashes(newRecords, terminalId);
+        const toInsert: SyncRecord[] = (await resolvePaymentMethodIds(renumbered)).map((sale) => ({
             ...sale,
             terminalId: sale.terminalId || terminalId,
         }));
@@ -266,7 +268,7 @@ export async function receiveSalePayments(
             toInsert.push(payment);
         }
 
-        result.accepted = await batchInsert(prisma.salePayment, toInsert);
+        result.accepted = await batchInsert(prisma.salePayment, await resolvePaymentMethodIds(toInsert));
     } catch (error) {
         addSyncError(result, 'batch', getErrorMessage(error));
     }
