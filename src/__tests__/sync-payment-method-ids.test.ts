@@ -73,6 +73,12 @@ describe('sync: terminal payment method ids', () => {
         expect(out.paymentMethodId).toBe('cheque');
     });
 
+    it('keeps the terminal ids when the lookup fails', async () => {
+        (prisma as any).paymentMethod.findMany.mockRejectedValueOnce(new Error('db down'));
+        const input = [record('cash')];
+        expect(await resolvePaymentMethodIds(input)).toEqual(input);
+    });
+
     it('skips the lookup when no record has a payment method', async () => {
         const input = [record(null), record(undefined)];
         expect(await resolvePaymentMethodIds(input)).toEqual(input);

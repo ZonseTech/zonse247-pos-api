@@ -42,10 +42,16 @@ export async function resolvePaymentMethodIds<T extends WithPaymentMethod>(recor
     ];
     if (tenantIds.length === 0) return records;
 
-    const methods = (await prisma.paymentMethod.findMany({
-        where: { tenantId: { in: tenantIds }, deletedAt: null },
-        select: { methodId: true, tenantId: true, branchId: true, name: true, category: true, parentMethodId: true },
-    })) as TenantMethod[];
+    let methods: TenantMethod[];
+    try {
+        methods = (await prisma.paymentMethod.findMany({
+            where: { tenantId: { in: tenantIds }, deletedAt: null },
+            select: { methodId: true, tenantId: true, branchId: true, name: true, category: true, parentMethodId: true },
+        })) as TenantMethod[];
+    } catch (error) {
+        console.warn('[Sync] Payment method lookup failed; keeping terminal ids', error);
+        return records;
+    }
 
     const byTenant = new Map<string, TenantMethod[]>();
     for (const m of methods) {
