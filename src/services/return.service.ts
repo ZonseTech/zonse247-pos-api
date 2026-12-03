@@ -91,7 +91,7 @@ export class ReturnService {
         }
 
         // Get paginated refunded/partially refunded sales
-        const { sales, total, totalPages } = await SaleService.listSales(tenantId, branchId, {
+        const { sales, total } = await SaleService.listSales(tenantId, branchId, {
             includeItems: true,
             status: 'REFUNDED',
             page: pagination.page,
