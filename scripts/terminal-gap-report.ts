@@ -33,9 +33,11 @@ interface SqliteDb {
 
 function openSqlite(file: string): SqliteDb {
     try {
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
         const { DatabaseSync } = require('node:sqlite');
         return new DatabaseSync(file, { readOnly: true });
     } catch {
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
         const BetterSqlite = require('better-sqlite3');
         return new BetterSqlite(file, { readonly: true, fileMustExist: true });
     }
