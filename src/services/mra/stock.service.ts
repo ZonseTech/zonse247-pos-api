@@ -8,7 +8,7 @@
  */
 
 import { TerminalModel } from '../../models/terminal.model';
-import { MraBaseService, MRA_HEADERS } from './base.service';
+import { MraBaseService } from './base.service';
 import { MraConfigurationService } from './configuration.service';
 import {
     MraEnvironment,
