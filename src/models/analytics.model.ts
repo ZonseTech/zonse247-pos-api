@@ -1,5 +1,4 @@
 import dayjs from 'dayjs';
-import { Transaction } from 'transactions';
 import { DashboardCounts, MonthlySales, TopProduct } from 'analytics';
 import prisma from '../databases/prisma/client';
 
@@ -101,7 +100,7 @@ export class AnalyticsModel {
         branchId: string,
         limit: number,
         offset: number,
-        includeItems = false,
+        _includeItems = false,
         source: AnalyticsSource = 'all'
     ): Promise<{
         total: number;

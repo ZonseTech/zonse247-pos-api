@@ -8,7 +8,7 @@
 
 import { MraApiConfigModel } from '../../models/mra-api-config.model';
 import { TerminalModel } from '../../models/terminal.model';
-import { MraBaseService, MRA_API_URLS, MRA_HEADERS } from './base.service';
+import { MraBaseService, MRA_API_URLS } from './base.service';
 import {
     MraEnvironment,
     MraApiConfig,
