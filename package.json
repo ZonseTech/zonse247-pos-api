@@ -101,7 +101,7 @@
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "7.8.0",
-    "@prisma/adapter-mariadb": "7.8.0",
+    "@prisma/adapter-mariadb": "7.10.1",
     "@prisma/client": "7.8.0",
     "async": "^3.2.6",
     "axios": "^1.8.4",
