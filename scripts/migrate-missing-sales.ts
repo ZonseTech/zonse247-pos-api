@@ -280,7 +280,7 @@ async function main() {
     log.info(`Terminals present : ${validTerminals.size} / ${terminalIds.size}`);
 
     // ── 5. Pre-build variant → inventoryId map per (branch, variant) ──
-    let variantToInv = new Map<string, string>();
+    const variantToInv = new Map<string, string>();
     if (!skipMovements) {
         const branchIds = [...new Set(missingSales.map((s) => s.branch_id).filter(Boolean))];
         const inventories = await prisma.inventory.findMany({
