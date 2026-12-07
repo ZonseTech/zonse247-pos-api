@@ -4,6 +4,8 @@
 
 set -e
 
+DB_ROOT_PASSWORD="${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD before running this script}"
+
 echo "🛠️ Starting server setup..."
 
 # Update system
@@ -32,7 +34,7 @@ sudo systemctl enable mysql
 # Setup MySQL database
 echo "🗃️ Setting up MySQL database..."
 sudo mysql -e "CREATE DATABASE IF NOT EXISTS pos;"
-sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'Ccera-2017';"
+sudo mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY '${DB_ROOT_PASSWORD}';"
 sudo mysql -e "FLUSH PRIVILEGES;"
 
 # Create application directory
@@ -107,4 +109,4 @@ echo "📝 Next steps:"
 echo "   1. Update /etc/nginx/sites-available/api with your domain"
 echo "   2. Setup SSL with Certbot: sudo certbot --nginx"
 echo "   3. Deploy your application using deploy.sh"
-echo "   4. Configure /var/www/api/.env with DATABASE_URL=mysql://root:Ccera-2017@localhost:3306/pos"
+echo "   4. Configure /var/www/api/.env with DATABASE_URL=mysql://root:<DB_ROOT_PASSWORD>@localhost:3306/pos"
