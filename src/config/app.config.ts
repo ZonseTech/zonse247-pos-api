@@ -31,12 +31,9 @@ export interface RuntimeConfig {
     databasePassword: string;
     databaseName: string;
     databasePort: number;
-    smtpHost: string;
-    smtpPort: number;
-    smtpSecure: boolean;
-    smtpUser: string;
-    smtpPass: string;
-    smtpFrom: string;
+    emailProvider: string;
+    resendApiKey: string;
+    emailFrom: string;
     clientPortalUrl: string;
     enableAnalytics: boolean;
     syncEnabled: boolean;
@@ -76,12 +73,9 @@ const DEFAULT_CONFIG: RuntimeConfig = {
     databasePassword: '',
     databaseName: 'app',
     databasePort: 3306,
-    smtpHost: 'smtp.gmail.com',
-    smtpPort: 465,
-    smtpSecure: true,
-    smtpUser: 'zonse247@gmail.com',
-    smtpPass: 'beyx utjh idqi bamr',
-    smtpFrom: 'Zonse247 POS <zonse247@gmail.com>',
+    emailProvider: 'none',
+    resendApiKey: '',
+    emailFrom: 'Zonse247 POS <do-not-reply@zonse247.com>',
     clientPortalUrl: 'https://pos.zonse247.com',
     enableAnalytics: false,
     syncEnabled: true,
@@ -141,12 +135,9 @@ export function initializeConfig(overrides?: Partial<RuntimeConfig>): RuntimeCon
         databasePort: parseInt(process.env.DATABASE_PORT || '') || overrides?.databasePort || DEFAULT_CONFIG.databasePort,
 
         // Email config
-        smtpHost: process.env.SMTP_HOST || overrides?.smtpHost || DEFAULT_CONFIG.smtpHost,
-        smtpPort: parseInt(process.env.SMTP_PORT || '') || overrides?.smtpPort || DEFAULT_CONFIG.smtpPort,
-        smtpSecure: process.env.SMTP_SECURE === 'true' || overrides?.smtpSecure || DEFAULT_CONFIG.smtpSecure,
-        smtpUser: process.env.SMTP_USER || overrides?.smtpUser || DEFAULT_CONFIG.smtpUser,
-        smtpPass: process.env.SMTP_PASS || overrides?.smtpPass || DEFAULT_CONFIG.smtpPass,
-        smtpFrom: process.env.SMTP_FROM || overrides?.smtpFrom || DEFAULT_CONFIG.smtpFrom,
+        emailProvider: process.env.EMAIL_PROVIDER || overrides?.emailProvider || DEFAULT_CONFIG.emailProvider,
+        resendApiKey: process.env.RESEND_API_KEY || overrides?.resendApiKey || DEFAULT_CONFIG.resendApiKey,
+        emailFrom: process.env.EMAIL_FROM || overrides?.emailFrom || DEFAULT_CONFIG.emailFrom,
 
         // External URLs
         clientPortalUrl: process.env.CLIENT_PORTAL_URL || overrides?.clientPortalUrl || DEFAULT_CONFIG.clientPortalUrl,
