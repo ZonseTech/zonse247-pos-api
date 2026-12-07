@@ -27,7 +27,7 @@ jobs:
       mysql:
         image: mysql:8.0
         env:
-          MYSQL_ROOT_PASSWORD: Ccera-2017
+          MYSQL_ROOT_PASSWORD: ci-test-password
           MYSQL_DATABASE: pos
         ports:
           - 3306:3306
@@ -38,7 +38,7 @@ jobs:
           --health-retries=5
 
     env:
-      DATABASE_URL: "mysql://root:Ccera-2017@localhost:3306/pos"
+      DATABASE_URL: "mysql://root:ci-test-password@localhost:3306/pos"
 
     steps:
       - name: 📥 Checkout code
