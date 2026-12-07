@@ -26,7 +26,7 @@ import {
 
 import {
     getOrCreateSyncState,
-    updatePushTimestamp,
+    recordTerminalPush,
     updatePullState,
 } from './terminal-sync-state.service';
 
@@ -172,12 +172,8 @@ export class SyncReceiverService {
         // Phase 3: Post-sync bookkeeping
         // ------------------------------------------------------------------
 
-        // Update TerminalSyncState (server-only, non-blocking)
-        if (tenantId && branchId && summary.accepted > 0) {
-            updatePushTimestamp(terminalId, tenantId, branchId, new Date()).catch(() => {
-                // 
-            });
-        }
+        // Record the push on TerminalSyncState (server-only, non-blocking)
+        void recordTerminalPush(terminalId, tenantId, branchId);
 
         // Record ChangeLog entries for accepted records (async, non-blocking)
         // This allows other terminals to discover these changes via delta sync

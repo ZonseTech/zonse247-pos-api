@@ -85,6 +85,34 @@ export async function updatePushTimestamp(
     }
 }
 
+const PUSH_RECORD_INTERVAL_MS = 60_000;
+const lastPushRecorded = new Map<string, number>();
+
+/**
+ * Record that a terminal pushed to the server, at most once a minute per
+ * terminal: a sync cycle pushes many tables, so this keeps it to one write.
+ * Never throws; the push itself must not fail because of bookkeeping.
+ */
+export async function recordTerminalPush(
+    terminalId: string | undefined,
+    tenantId: string | undefined,
+    branchId: string | undefined,
+    now: Date = new Date()
+): Promise<void> {
+    if (!terminalId || !tenantId || !branchId) return;
+
+    const key = `${tenantId}|${branchId}|${terminalId}`;
+    const last = lastPushRecorded.get(key);
+    if (last !== undefined && now.getTime() - last < PUSH_RECORD_INTERVAL_MS) return;
+
+    lastPushRecorded.set(key, now.getTime());
+    await updatePushTimestamp(terminalId, tenantId, branchId, now);
+}
+
+export function resetPushRecordThrottle(): void {
+    lastPushRecorded.clear();
+}
+
 /**
  * Update the pull timestamp and last sequence after a successful pull cycle.
  */
