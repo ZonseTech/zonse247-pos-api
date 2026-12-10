@@ -35,6 +35,7 @@
 import { Request, Response } from 'express';
 import { BaseController } from './base.controller';
 import { SyncReceiverService } from '../services/sync/sync-receiver.service';
+import { recordTerminalPush } from '../services/sync/terminal-sync-state.service';
 import type { AuthRequest } from '../lib/express.type';
 import type { SyncResult, PullTableName } from '../services/sync/types/sync.types';
 import { SYNC_HEADERS, VALID_PULL_TABLES, LOG_PREFIX, SYNC_DEFAULTS } from '../services/sync/constants/sync.constants';
@@ -148,6 +149,7 @@ async function handleSyncEndpoint(
 
         const result = await config.handler(records, terminalId);
         logRejections(logContext, terminalId, result.errors);
+        void recordTerminalPush(terminalId, getTenantId(req), getBranchId(req));
 
         res.status(200).json(createSyncResponse(result));
     } catch (error) {

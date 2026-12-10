@@ -123,6 +123,7 @@ export {
 export {
     getOrCreateSyncState,
     updatePushTimestamp,
+    recordTerminalPush,
     updatePullState,
     resetSyncState,
     type SyncStateSnapshot,
