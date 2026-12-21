@@ -121,7 +121,7 @@
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
     "mysql2": "^3.14.1",
-    "papaparse": "^5.5.3",
+    "papaparse": "^5.7.1",
     "ping": "^0.4.4",
     "qs": "^6.15.1",
     "sanitize-filename": "^1.6.3",
